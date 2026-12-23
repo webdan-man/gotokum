@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
-import { isLocale, locales } from "@/i18n/config";
+import { defaultLocale, isLocale, locales, type Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
+import { siteUrl } from "@/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,10 +16,47 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: "GO TO KUM",
-  description: "Website support and development.",
+const openGraphLocales: Record<Locale, string> = {
+  uk: "uk_UA",
+  en: "en_US",
 };
+
+const languageAlternates = {
+  ...Object.fromEntries(
+    locales.map((locale) => [locale, `${siteUrl}/${locale}`]),
+  ),
+  "x-default": `${siteUrl}/${defaultLocale}`,
+};
+
+export async function generateMetadata({
+  params,
+}: LayoutProps<"/[locale]">): Promise<Metadata> {
+  const { locale } = await params;
+
+  if (!isLocale(locale)) {
+    notFound();
+  }
+
+  const dictionary = getDictionary(locale);
+  const canonical = `${siteUrl}/${locale}`;
+
+  return {
+    metadataBase: siteUrl,
+    title: dictionary.title,
+    description: dictionary.description,
+    alternates: {
+      canonical,
+      languages: languageAlternates,
+    },
+    openGraph: {
+      title: dictionary.title,
+      description: dictionary.description,
+      url: canonical,
+      type: "website",
+      locale: openGraphLocales[locale],
+    },
+  };
+}
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
