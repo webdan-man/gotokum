@@ -12,21 +12,36 @@ export function LanguageSwitcher({
   dictionary,
 }: LanguageSwitcherProps) {
   return (
-    <nav aria-label={dictionary.currentLanguage}>
-      <p>
-        {dictionary.currentLanguage}: {dictionary.languages[locale]}
-      </p>
-      <ul>
-        {locales.map((item) => (
-          <li key={item}>
-            {item === locale ? (
-              <span>{dictionary.languages[item]}</span>
-            ) : (
-              <Link href={`/${item}`}>{dictionary.languages[item]}</Link>
-            )}
-          </li>
-        ))}
-      </ul>
+    <nav aria-label={dictionary.currentLanguage} className="lang-switcher">
+      {locales.map((item) => {
+        const label = dictionary.localeLabels[item];
+        const isActive = item === locale;
+
+        if (isActive) {
+          return (
+            <span
+              key={item}
+              className="lang-switcher-pill is-active"
+              aria-current="true"
+            >
+              {label}
+            </span>
+          );
+        }
+
+        return (
+          <Link
+            key={item}
+            href={`/${item}`}
+            className="lang-switcher-pill"
+            hrefLang={item}
+            lang={item}
+          >
+            <span className="visually-hidden">{dictionary.languages[item]}</span>
+            <span aria-hidden="true">{label}</span>
+          </Link>
+        );
+      })}
     </nav>
   );
 }

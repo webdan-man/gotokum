@@ -6,5 +6,139 @@
     "uk": "Ukrainian",
     "en": "English"
   },
-  "currentLanguage": "Current language"
+  "localeLabels": {
+    "uk": "UK",
+    "en": "EN"
+  },
+  "currentLanguage": "Current language",
+  "wordmark": {
+    "lead": "GO TO",
+    "badge": "KUM"
+  },
+  "nav": {
+    "label": "Primary navigation",
+    "services": "Services",
+    "process": "How we work",
+    "whyUs": "Why KUM",
+    "contact": "Contact"
+  },
+  "headerCta": "Discuss a task",
+  "hero": {
+    "eyebrow": "REMOTE WEBSITE SUPPORT",
+    "headingLine1": "Need help with your website?",
+    "headingLine2": "KUM can help.",
+    "description": "We provide remote website maintenance and frontend support. Tell us what you need fixed, updated or added.",
+    "cta": "Discuss a task with KUM"
+  },
+  "brandMark": {
+    "label": "GO TO KUM brand mark"
+  },
+  "slogan": {
+    "text": "Your website. Your tasks. Our work.",
+    "label": "WEBSITE SUPPORT",
+    "markLabel": "Workshop mark"
+  },
+  "services": {
+    "eyebrow": "01 / SERVICES",
+    "heading": "What we can do",
+    "intro": "From a quick fix to a full section update. Small tasks are welcome.",
+    "items": [
+      {
+        "title": "Bug fixes",
+        "description": "We’ll find the cause and fix what’s broken."
+      },
+      {
+        "title": "Changes and updates",
+        "description": "Update copy, images, pricing and pages without a rebuild."
+      },
+      {
+        "title": "New features",
+        "description": "Add forms, payments or integrations to your site."
+      },
+      {
+        "title": "Mobile experience",
+        "description": "Make your site easier to use on a phone."
+      },
+      {
+        "title": "Speed and performance",
+        "description": "Find what slows your site down and remove the bottlenecks."
+      },
+      {
+        "title": "Design and layout",
+        "description": "Refresh the look and tidy up interface details."
+      }
+    ]
+  },
+  "process": {
+    "eyebrow": "02 / PROCESS",
+    "heading": "How we work",
+    "intro": "Tell us what you need. We’ll explain what we can do and how.",
+    "steps": [
+      {
+        "title": "Tell us what you need",
+        "description": "Describe the task and share a link to your site."
+      },
+      {
+        "title": "Clarify the task",
+        "description": "We’ll establish what needs to be done. If a separate assessment is needed, we’ll agree on its cost first."
+      },
+      {
+        "title": "Agree on the details",
+        "description": "We’ll agree on scope, timing and cost before work begins."
+      },
+      {
+        "title": "Make and test the changes",
+        "description": "We’ll make the changes, test them and show you the result."
+      }
+    ]
+  },
+  "whyUs": {
+    "eyebrow": "03 / WHY KUM",
+    "heading": "Support with a human touch",
+    "photoAlt": "Work desk",
+    "captionLeft": "DETAILS MATTER",
+    "captionRight": "PHOTO / 02",
+    "reasons": [
+      {
+        "title": "Small tasks are welcome",
+        "description": "You don’t need a new site to fix a button or form."
+      },
+      {
+        "title": "Over 10 years of experience",
+        "description": "We work with all kinds of web projects, navigate existing codebases and find solutions to tough problems."
+      },
+      {
+        "title": "We don’t shy away from tough tasks",
+        "description": "If a solution already exists, we’ll find a way to apply it. If a new approach is needed, we’ll figure it out and build it."
+      },
+      {
+        "title": "Fair pricing",
+        "description": "We explain the price and agree on it before we start."
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "04 / CONTACT",
+    "heading": "Get in touch with KUM",
+    "description": "Tell us what your site needs. Message us on Telegram or use the form.",
+    "telegram": "Message us on Telegram",
+    "telegramUnavailable": "The Telegram link is not connected yet.",
+    "emailLabel": "Or email us:",
+    "formTitle": "Tell us about the task",
+    "nameLabel": "Your name",
+    "namePlaceholder": "Enter your name",
+    "reachLabel": "How can we reach you?",
+    "reachPlaceholder": "Email or Telegram",
+    "taskLabel": "What needs to be done?",
+    "taskPlaceholder": "Describe the task and add a link to your site",
+    "submit": "Send your request",
+    "required": "Fill in this field.",
+    "formUnavailable": "This form does not send messages yet. The integration will be connected later."
+  },
+  "footer": {
+    "slogan": "Your website. Your tasks. Our work.",
+    "serviceLabel": "WEBSITE SUPPORT SERVICE",
+    "onlineLabel": "ONLINE",
+    "copyright": "© GO TO KUM"
+  }
 }
