@@ -1,9 +1,9 @@
 /**
- * Contact destinations are not confirmed in the Figma audit.
- * Keep integration values here so they can be connected later.
+ * Keep contact integration values here.
+ * The form endpoint is not connected yet.
  */
 export const contactConfig = {
   email: "go.to.kum.web.service@gmail.com",
-  telegramUrl: null as string | null,
+  telegramUrl: "https://t.me/gotokum_support",
   formEndpoint: null as string | null,
 };

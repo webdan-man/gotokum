@@ -10,8 +10,6 @@ type ContactProps = {
 };
 
 export function Contact({ dictionary }: ContactProps) {
-  const telegramUrl = contactConfig.telegramUrl;
-
   return (
     <Section tone="accent" className="contact" id="contact">
       <Container className="contact-inner">
@@ -21,20 +19,14 @@ export function Contact({ dictionary }: ContactProps) {
             {dictionary.contact.heading}
           </h2>
           <p className="contact-description">{dictionary.contact.description}</p>
-          {telegramUrl ? (
-            <Button variant="telegram" href={telegramUrl}>
-              {dictionary.contact.telegram}
-            </Button>
-          ) : (
-            <Button
-              variant="telegram"
-              type="button"
-              aria-disabled="true"
-              title={dictionary.contact.telegramUnavailable}
-            >
-              {dictionary.contact.telegram}
-            </Button>
-          )}
+          <Button
+            variant="telegram"
+            href={contactConfig.telegramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {dictionary.contact.telegram}
+          </Button>
           <p className="contact-email">
             <span>{dictionary.contact.emailLabel}</span>{" "}
             <a href={`mailto:${contactConfig.email}`}>{contactConfig.email}</a>
