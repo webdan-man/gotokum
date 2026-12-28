@@ -497,21 +497,140 @@ a {
   text-align: center;
 }
 
-.brand-mark {
-  margin: 0;
-  width: min(100%, 346px);
-  aspect-ratio: 346 / 268;
-  border: 1px solid var(--color-parallax-stroke-mobile);
-  border-radius: var(--radius-parallax);
-  background: var(--color-parallax-mobile);
-  overflow: hidden;
+.signal-circuit {
+  --sc-core-boost: 0;
+  margin: 0 auto;
+  width: min(100%, 390px);
+  aspect-ratio: 540 / 440;
+  user-select: none;
 }
 
-.brand-mark img {
+.signal-circuit-svg {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  overflow: visible;
+}
+
+.sc-trace-base {
+  opacity: 0.34;
+  transition: opacity 0.28s ease;
+}
+
+.sc-pad {
+  opacity: 0.65;
+  transition: opacity 0.28s ease;
+}
+
+.sc-signal {
+  opacity: 0.72;
+  stroke-dashoffset: 320;
+  animation: sc-flow 4.8s linear infinite;
+}
+
+.sc-signal-rev {
+  animation-name: sc-flow-rev;
+}
+
+.sc-burst {
+  opacity: 0;
+  stroke-dasharray: 22 120;
+  stroke-dashoffset: 22;
+}
+
+.signal-circuit.is-pulsing .sc-burst {
+  animation: sc-burst-wave 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+.sc-core-die {
+  transition: filter 0.28s ease;
+  filter: brightness(calc(1 + var(--sc-core-boost) * 0.14));
+}
+
+.sc-core-led {
+  animation: sc-led-pulse 3.6s ease-in-out infinite;
+}
+
+.sc-core-label {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.signal-circuit.is-paused .sc-signal,
+.signal-circuit.is-paused .sc-core-led {
+  animation-play-state: paused;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .signal-circuit {
+    cursor: pointer;
+  }
+}
+
+@media (pointer: coarse) {
+  .sc-signal {
+    animation-duration: 6.4s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-signal,
+  .sc-burst,
+  .sc-core-led {
+    animation: none !important;
+  }
+
+  .sc-signal {
+    opacity: 0;
+  }
+
+  .sc-core-die {
+    filter: none;
+  }
+}
+
+@keyframes sc-flow {
+  from {
+    stroke-dashoffset: 320;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes sc-flow-rev {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 320;
+  }
+}
+
+@keyframes sc-burst-wave {
+  0% {
+    stroke-dashoffset: 22;
+    opacity: 0.95;
+  }
+  65% {
+    opacity: 0.65;
+  }
+  100% {
+    stroke-dashoffset: -102;
+    opacity: 0;
+  }
+}
+
+@keyframes sc-led-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
 .slogan-inner {
@@ -1169,24 +1288,11 @@ a {
     line-height: clamp(24px, 2.02vw, 29px);
   }
 
-  .brand-mark {
-    width: clamp(340px, 36.25vw, 522px);
-    flex: 0 0 clamp(340px, 36.25vw, 522px);
-    margin-top: 14px;
-    aspect-ratio: auto;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    overflow: visible;
-  }
-
-  .brand-mark img {
-    height: auto;
-    object-fit: initial;
-  }
-
-  .brand-mark-en {
-    margin-top: 0;
+  .signal-circuit {
+    margin: 0;
+    width: clamp(340px, 37.5vw, 540px);
+    flex: 0 0 clamp(340px, 37.5vw, 540px);
+    align-self: center;
   }
 
   .slogan-inner {

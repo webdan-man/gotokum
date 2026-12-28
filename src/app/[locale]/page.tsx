@@ -23,7 +23,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
     <>
       <Header locale={locale} dictionary={dictionary} />
       <main>
-        <Hero locale={locale} dictionary={dictionary} />
+        <Hero dictionary={dictionary} />
         <Slogan dictionary={dictionary} />
         <Services dictionary={dictionary} />
         <Process dictionary={dictionary} />

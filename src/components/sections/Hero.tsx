@@ -1,16 +1,14 @@
-import { BrandMark } from "@/components/sections/BrandMark";
+import { SignalCircuit } from "@/components/sections/SignalCircuit";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
-import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 
 type HeroProps = {
-  locale: Locale;
   dictionary: Dictionary;
 };
 
-export function Hero({ locale, dictionary }: HeroProps) {
+export function Hero({ dictionary }: HeroProps) {
   return (
     <Section tone="dark" className="hero">
       <div className="hero-divider" />
@@ -31,7 +29,7 @@ export function Hero({ locale, dictionary }: HeroProps) {
             {dictionary.hero.cta}
           </Button>
         </div>
-        <BrandMark locale={locale} label={dictionary.brandMark.label} />
+        <SignalCircuit label={dictionary.brandMark.label} />
       </Container>
     </Section>
   );
