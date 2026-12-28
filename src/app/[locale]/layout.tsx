@@ -39,11 +39,20 @@ export async function generateMetadata({
       languages: languageAlternates,
     },
     openGraph: {
+      siteName: dictionary.brand,
       title: dictionary.title,
       description: dictionary.description,
       url: canonical,
       type: "website",
       locale: openGraphLocales[locale],
+      alternateLocale: locales
+        .filter((item) => item !== locale)
+        .map((item) => openGraphLocales[item]),
+    },
+    twitter: {
+      card: "summary",
+      title: dictionary.title,
+      description: dictionary.description,
     },
   };
 }
