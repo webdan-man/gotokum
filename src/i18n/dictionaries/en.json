@@ -132,7 +132,12 @@
     "taskLabel": "What needs to be done?",
     "taskPlaceholder": "Describe the task and add a link to your site",
     "submit": "Send your request",
+    "sending": "Sending…",
     "required": "Fill in this field.",
+    "invalidReach": "Enter a valid email address or Telegram handle (for example, @username).",
+    "tooLong": "This value is too long. Please shorten it and try again.",
+    "success": "Thanks! Your request has been sent. We’ll get back to you soon.",
+    "error": "Couldn’t send your message. Please try again or reach out on Telegram.",
     "formUnavailable": "This form does not send messages yet. The integration will be connected later."
   },
   "footer": {
