@@ -39,7 +39,7 @@
     "markLabel": "Workshop mark"
   },
   "services": {
-    "eyebrow": "01 / SERVICES",
+    "eyebrow": "SERVICES",
     "heading": "What we can do",
     "intro": "From a quick fix to a full section update. Small tasks are welcome.",
     "items": [
@@ -70,7 +70,7 @@
     ]
   },
   "process": {
-    "eyebrow": "02 / PROCESS",
+    "eyebrow": "PROCESS",
     "heading": "How we work",
     "intro": "Tell us what you need. We’ll explain what we can do and how.",
     "steps": [
@@ -93,7 +93,7 @@
     ]
   },
   "whyUs": {
-    "eyebrow": "03 / WHY KUM",
+    "eyebrow": "WHY KUM",
     "heading": "Support with a human touch",
     "photoAlt": "Work desk",
     "captionLeft": "DETAILS MATTER",
@@ -118,7 +118,7 @@
     ]
   },
   "contact": {
-    "eyebrow": "04 / CONTACT",
+    "eyebrow": "CONTACT",
     "heading": "Get in touch with KUM",
     "description": "Tell us what your site needs. Message us on Telegram or use the form.",
     "telegram": "Message us on Telegram",
