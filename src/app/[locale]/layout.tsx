@@ -11,6 +11,14 @@ const openGraphLocales: Record<Locale, string> = {
   en: "en_US",
 };
 
+const openGraphImage = {
+  url: `${siteUrl}/images/og-image.png`,
+  width: 1200,
+  height: 628,
+  type: "image/png",
+  alt: "GO TO KUM — Твій сайт. Твої завдання. Наша робота.",
+};
+
 const languageAlternates = {
   ...Object.fromEntries(
     locales.map((locale) => [locale, `${siteUrl}/${locale}`]),
@@ -48,11 +56,18 @@ export async function generateMetadata({
       alternateLocale: locales
         .filter((item) => item !== locale)
         .map((item) => openGraphLocales[item]),
+      images: [openGraphImage],
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title: dictionary.title,
       description: dictionary.description,
+      images: [
+        {
+          url: openGraphImage.url,
+          alt: openGraphImage.alt,
+        },
+      ],
     },
   };
 }
