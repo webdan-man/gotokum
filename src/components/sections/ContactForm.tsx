@@ -19,6 +19,12 @@ type ContactFormProps = {
 
 type SubmitStatus = "idle" | "submitting" | "success" | "error";
 
+declare global {
+  interface Window {
+    dataLayer?: Array<Record<string, unknown>>;
+  }
+}
+
 const honeypotStyle: CSSProperties = {
   position: "absolute",
   width: 1,
@@ -116,6 +122,11 @@ export function ContactForm({ dictionary }: ContactFormProps) {
         body.ok === true;
 
       if (isOk) {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: "contact_form_submit",
+          locale,
+        });
         form.reset();
         setErrors({});
         setStatus("success");
