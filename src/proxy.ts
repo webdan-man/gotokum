@@ -7,7 +7,7 @@ export function proxy(request: NextRequest) {
 
   if (pathname === "/") {
     request.nextUrl.pathname = `/${defaultLocale}`;
-    return NextResponse.redirect(request.nextUrl);
+    return NextResponse.redirect(request.nextUrl, 308);
   }
 }
 
